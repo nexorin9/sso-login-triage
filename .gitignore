@@ -1,0 +1,39 @@
+# 运行时与凭据
+.env
+.env.local
+*.pem
+*.key
+
+# 依赖与虚拟环境
+venv/
+.venv/
+node_modules/
+
+# 构建产物
+target/
+dist/
+build/
+coverage/
+.next/
+*.exe
+
+# 运行时数据（批次产物、日志、缓存）
+data/
+logs/
+out/
+
+# 语言与工具缓存
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.pyc
+*.pyo
+*.log
+*.tmp
+*.temp
+
+# round 元数据（不属于产品仓库）
+score.json
+
+# 注意：qrcode.jpg 是 README 关注区块使用的图片，必须随仓库发布，故不排除。

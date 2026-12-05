@@ -1,0 +1,464 @@
+{
+  "total": 64,
+  "positive": 30,
+  "negative": 34,
+  "precision": 1,
+  "recall": 1,
+  "reject_rate": 0,
+  "tp": 30,
+  "fp": 0,
+  "fn": 0,
+  "reject_total": 6,
+  "reject_wrong": 0,
+  "verdicts": [
+    {
+      "case_id": "GOLD-0001",
+      "source_class": "audit_log",
+      "cluster": "password_error",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0002",
+      "source_class": "audit_log",
+      "cluster": "password_error",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0003",
+      "source_class": "audit_log",
+      "cluster": "password_error",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0004",
+      "source_class": "audit_log",
+      "cluster": "password_error",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0005",
+      "source_class": "audit_log",
+      "cluster": "password_error",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0006",
+      "source_class": "audit_log",
+      "cluster": "password_error",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0007",
+      "source_class": "audit_log",
+      "cluster": "account_locked",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0008",
+      "source_class": "audit_log",
+      "cluster": "account_locked",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0009",
+      "source_class": "audit_log",
+      "cluster": "account_locked",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0010",
+      "source_class": "audit_log",
+      "cluster": "cas_ticket_expired",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0011",
+      "source_class": "audit_log",
+      "cluster": "cas_ticket_expired",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0012",
+      "source_class": "audit_log",
+      "cluster": "cas_ticket_expired",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0013",
+      "source_class": "audit_log",
+      "cluster": "cas_ticket_expired",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0014",
+      "source_class": "audit_log",
+      "cluster": "cas_ticket_expired",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0015",
+      "source_class": "audit_log",
+      "cluster": "cas_validate_fail",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0016",
+      "source_class": "audit_log",
+      "cluster": "cas_validate_fail",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0017",
+      "source_class": "audit_log",
+      "cluster": "cas_validate_fail",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0018",
+      "source_class": "audit_log",
+      "cluster": "cas_validate_fail",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0019",
+      "source_class": "audit_log",
+      "cluster": "session_timeout",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0020",
+      "source_class": "audit_log",
+      "cluster": "session_timeout",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0021",
+      "source_class": "audit_log",
+      "cluster": "session_timeout",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0022",
+      "source_class": "audit_log",
+      "cluster": "session_timeout",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0023",
+      "source_class": "audit_log",
+      "cluster": "captcha_failed",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0024",
+      "source_class": "audit_log",
+      "cluster": "captcha_failed",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0025",
+      "source_class": "audit_log",
+      "cluster": "captcha_failed",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0026",
+      "source_class": "audit_log",
+      "cluster": "credential_misuse",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0027",
+      "source_class": "audit_log",
+      "cluster": "credential_misuse",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0028",
+      "source_class": "audit_log",
+      "cluster": "unauthorized",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0029",
+      "source_class": "audit_log",
+      "cluster": "unauthorized",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0030",
+      "source_class": "audit_log",
+      "cluster": "device_not_authorized",
+      "rule": "R0-event-code-lookup",
+      "correct": true
+    },
+    {
+      "case_id": "GOLD-0031",
+      "source_class": "rejected",
+      "cluster": "",
+      "rule": "R5-multi-account-on-terminal",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0032",
+      "source_class": "rejected",
+      "cluster": "",
+      "rule": "R5-multi-account-on-terminal",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0033",
+      "source_class": "rejected",
+      "cluster": "account_shared_suspect",
+      "rule": "R4-concurrent-shared",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0034",
+      "source_class": "normal",
+      "cluster": "",
+      "rule": "R0-outcome",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0035",
+      "source_class": "normal",
+      "cluster": "",
+      "rule": "R0-outcome",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0036",
+      "source_class": "rejected",
+      "cluster": "account_shared_suspect",
+      "rule": "R4-concurrent-shared",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0037",
+      "source_class": "normal",
+      "cluster": "",
+      "rule": "R0-outcome",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0038",
+      "source_class": "normal",
+      "cluster": "",
+      "rule": "R0-outcome",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0039",
+      "source_class": "rejected",
+      "cluster": "",
+      "rule": "R5-empty-or-multi-account",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0040",
+      "source_class": "rejected",
+      "cluster": "",
+      "rule": "R5-empty-or-multi-account",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0041",
+      "source_class": "uncertain",
+      "cluster": "",
+      "rule": "S4-uncertain",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0042",
+      "source_class": "uncertain",
+      "cluster": "",
+      "rule": "S4-uncertain",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0043",
+      "source_class": "uncertain",
+      "cluster": "",
+      "rule": "S4-uncertain",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0044",
+      "source_class": "uncertain",
+      "cluster": "",
+      "rule": "S4-uncertain",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0045",
+      "source_class": "uncertain",
+      "cluster": "",
+      "rule": "S4-uncertain",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0046",
+      "source_class": "uncertain",
+      "cluster": "",
+      "rule": "S4-uncertain",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0047",
+      "source_class": "uncertain",
+      "cluster": "",
+      "rule": "S4-uncertain",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0048",
+      "source_class": "uncertain",
+      "cluster": "",
+      "rule": "S4-uncertain",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0049",
+      "source_class": "needs_local_confirmation",
+      "cluster": "",
+      "rule": "S4-cross-dept",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0050",
+      "source_class": "needs_local_confirmation",
+      "cluster": "",
+      "rule": "S4-cross-dept",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0051",
+      "source_class": "needs_local_confirmation",
+      "cluster": "",
+      "rule": "S4-cross-dept",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0052",
+      "source_class": "needs_local_confirmation",
+      "cluster": "",
+      "rule": "S4-cross-dept",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0053",
+      "source_class": "needs_local_confirmation",
+      "cluster": "",
+      "rule": "S4-cross-dept",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0054",
+      "source_class": "needs_local_confirmation",
+      "cluster": "",
+      "rule": "S4-cross-dept",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0055",
+      "source_class": "needs_local_confirmation",
+      "cluster": "",
+      "rule": "S4-cross-dept",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0056",
+      "source_class": "needs_local_confirmation",
+      "cluster": "",
+      "rule": "S4-cross-dept",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0057",
+      "source_class": "unmapped",
+      "cluster": "",
+      "rule": "R10-unmapped",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0058",
+      "source_class": "unmapped",
+      "cluster": "",
+      "rule": "R10-unmapped",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0059",
+      "source_class": "unmapped",
+      "cluster": "",
+      "rule": "R10-unmapped",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0060",
+      "source_class": "unmapped",
+      "cluster": "",
+      "rule": "R10-unmapped",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0061",
+      "source_class": "unmapped",
+      "cluster": "",
+      "rule": "R10-unmapped",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0062",
+      "source_class": "unmapped",
+      "cluster": "",
+      "rule": "R10-unmapped",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0063",
+      "source_class": "unmapped",
+      "cluster": "",
+      "rule": "R10-unmapped",
+      "correct": false
+    },
+    {
+      "case_id": "GOLD-0064",
+      "source_class": "unmapped",
+      "cluster": "",
+      "rule": "R10-unmapped",
+      "correct": false
+    }
+  ],
+  "misjudged": []
+}

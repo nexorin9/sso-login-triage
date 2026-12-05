@@ -1,0 +1,161 @@
+/* Design Tokens — 统一身份登录故障检索（批处理 CLI + 导出包）
+ *
+ * 与 design-system/tokens.json 同源：改令牌请改 json 后同步本文件
+ * （internal/render 的测试会校验两者不漂移）。
+ * 依据 uis/UI_BASELINE.md：颜色、字号、间距、圆角、阴影、动效时长一律走令牌；
+ * 代码里除 0 / 1px / 100% 外不得出现裸色值。
+ *
+ * 本轮形态为纯终端 + Markdown 导出，无浏览器界面，因此本文件同时承担
+ * 「导出包（Markdown / HTML 片段）用的样式层」职责；
+ * terminal.roles 段是 Go 端 ANSI 映射的取值来源。
+ */
+
+:root {
+  /* === COLOR · 中性层（UI_BASELINE 第四节） === */
+  --color-primary: #1E40AF;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #5B6670;
+  --color-on-secondary: #FFFFFF;
+  --color-accent: #B54708;
+  --color-on-accent: #0F172A;
+  --color-background: #F7F8F8;
+  --color-foreground: #1A1F24;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #1A1F24;
+  --color-muted: #F0F2F4;
+  --color-muted-foreground: #5B6670;
+  --color-border: #E3E7EA;
+  --color-destructive: #B42318;
+  --color-on-destructive: #FFFFFF;
+  --color-ring: #1E40AF;
+  --color-surface-page: #F7F8F8;
+  --color-surface-card: #FFFFFF;
+  --color-surface-sunken: #F0F2F4;
+  --color-surface-code: #F0F2F4;
+  --color-border-subtle: #E3E7EA;
+  --color-border-strong: #C9D1D8;
+  --color-text-primary: #1A1F24;
+  --color-text-secondary: #5B6670;
+  --color-text-placeholder: #98A2AC;
+  --color-text-inverse: #FFFFFF;
+
+  /* === COLOR · 语义四色（状态专用，不得挪用为装饰） === */
+  --color-status-danger: #B42318;
+  --color-status-warning: #B54708;
+  --color-status-success: #067647;
+  --color-status-info: #175CD3;
+  /* 降级态单列，不计入语义四色（answer_source=retrieval_only） */
+  --color-status-degraded: #6941C6;
+
+  /* === FONT · 中文系统栈，不联网加载 === */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono CJK SC", "PingFang SC", "Microsoft YaHei", monospace;
+  --font-heading: var(--font-mono);
+  --font-body: var(--font-mono);
+
+  /* === FONT SIZE · 阶梯（基数 14） === */
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+  --text-3xl: 32px;
+
+  /* === FONT WEIGHT · 只用 400 / 500 / 600 === */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* === LINE HEIGHT === */
+  --line-height-heading: 1.25;
+  --line-height-body: 1.5;
+  --line-height-table: 1.35;
+  --line-height-metric: 1.1;
+
+  /* === SPACE · 4 基数，8 为主格 === */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* === RADIUS === */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+
+  /* === SHADOW === */
+  --shadow-none: none;
+  --shadow-raised: 0 1px 2px rgba(26, 31, 36, 0.08);
+  --shadow-overlay: 0 8px 24px rgba(26, 31, 36, 0.12);
+
+  /* === DURATION · 四档 === */
+  --duration-1: 120ms;
+  --duration-2: 180ms;
+  --duration-3: 240ms;
+  --duration-4: 320ms;
+
+  /* === EASING === */
+  --easing-enter: cubic-bezier(.2,.8,.2,1);
+  --easing-exit: cubic-bezier(.4,0,1,1);
+  --easing-move: ease-in-out;
+
+  /* === RING === */
+  --ring-width: 2px;
+  --ring-offset: 2px;
+
+  /* === MOTION === */
+  --motion-reduced: prefers-reduced-motion;
+
+  /* === TERMINAL ROLES · Go 端 ANSI 映射取值来源 === */
+  --terminal-role-normal-color: var(--color-text-primary);
+  --terminal-role-normal-ansi: default;
+  --terminal-role-normal-attributes: none;
+  --terminal-role-info-color: var(--color-status-info);
+  --terminal-role-info-ansi: blue;
+  --terminal-role-info-attributes: none;
+  --terminal-role-warning-color: var(--color-status-warning);
+  --terminal-role-warning-ansi: yellow;
+  --terminal-role-warning-attributes: none;
+  --terminal-role-danger-color: var(--color-status-danger);
+  --terminal-role-danger-ansi: red;
+  --terminal-role-danger-attributes: bold;
+  --terminal-role-success-color: var(--color-status-success);
+  --terminal-role-success-ansi: green;
+  --terminal-role-success-attributes: none;
+  --terminal-role-muted-color: var(--color-text-secondary);
+  --terminal-role-muted-ansi: default;
+  --terminal-role-muted-attributes: dim;
+}
+
+/* 数字列等宽对齐：核查类表格的数值列必须可竖着扫（UI_BASELINE 第二节） */
+.table-numeric,
+.export-numeric {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* 状态不靠颜色单独承载含义：色 + 文字标签双编码（WCAG 1.4.1） */
+.status-label {
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+/* 焦点可见（导出包内嵌的 HTML 片段沿用同一套令牌） */
+:focus-visible {
+  outline: var(--ring-width) solid var(--color-ring);
+  outline-offset: var(--ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}

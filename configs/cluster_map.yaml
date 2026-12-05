@@ -1,0 +1,112 @@
+# 院内统一身份登录失败事件码映射表
+#
+# 维护方：信息科一线支持岗
+# 用途：厂商事件码 → 技术症状类 → 处置建议。带 version / updated_at，可热更（换 SSO 版本不必重编）。
+# 换表方式：直接改本文件后重跑 `sso-triage run`，无需重新构建二进制。
+#
+# 字段说明
+#   event_code     厂商事件码（大小写不敏感，写法差异由归一化抹平）
+#   symptom_class  技术症状类，簇归并的分组键之一
+#   security_class 安全类标记；非空表示不得与 password_error 合并（R1）
+#   advice         处置建议要点，一句话，不含诊断结论
+version: "2026.11.19-1"
+updated_at: "2026-11-19T08:00:00+08:00"
+
+# families 事件码族定义：族名 = symptom_class，每族带处置建议要点与安全互斥组标记。
+# security_group 非空表示安全类（R1），render 阶段输出「转信息安全岗」而非处置建议。
+families:
+  - name: password_error
+    security_group: password
+    advice: 核对输入法与大小写，确认连续失败是否达到锁定阈值。
+  - name: account_locked
+    security_group: account_anomaly
+    advice: 核对锁定原因与解锁审批人；安全类单列，不与密码输错合并。
+  - name: credential_misuse
+    security_group: credential_misuse
+    advice: 同一凭证多终端使用，单列并转信息安全岗核实。
+  - name: unauthorized
+    security_group: unauthorized
+    advice: 认证通过但授权不通过，核对用户组与资源权限，转信息安全岗。
+  - name: cas_ticket_expired
+    security_group: ""
+    advice: CAS ticket 已过期，引导重新登录并刷新工牌状态。
+  - name: cas_validate_fail
+    security_group: ""
+    advice: 服务端校验未通过，核对客户端时间偏差与网络连通性。
+  - name: session_timeout
+    security_group: ""
+    advice: 会话超时，确认超时策略是否与科室场景匹配。
+  - name: captcha_failed
+    security_group: ""
+    advice: 验证码校验未通过，引导刷新重试。
+  - name: device_not_authorized
+    security_group: ""
+    advice: 终端未纳入授权范围，转资产管理台账核查，本产品不猜。
+  - name: account_shared_suspect
+    security_group: account_anomaly
+    advice: 同账号短时间多终端成功认证，疑似共用，请现场核实。
+
+# config 院内可调阈值：全部从映射表读，不在代码里硬编码（Task 23/28/34 依赖）。
+config:
+  concurrent_window_minutes: 10       # R4 并发共用检测时间窗（分钟）
+  concurrent_min_terminals: 2         # R4 触发疑似共用的最小终端数
+  cluster_window_minutes: 30          # Task 26 簇归并时间窗
+  default_top_k: 8                    # Task 24 topK 默认值
+  rrf_k: 60                           # Task 22 RRF 常数
+  uncertain_confidence: 0.60          # Task 34 uncertain 置信阈值
+  max_raw_message: 4096               # Task 17 超长字段截断上限
+  rank_weights:                       # Task 23 三因子权重
+    severity: 0.40
+    hits: 0.35
+    recency: 0.25
+
+event_codes:
+  - event_code: PASSWORD_MISMATCH
+    symptom_class: password_error
+    security_class: ""
+    advice: 核对输入法与大小写；确认连续失败次数是否已达锁定阈值，告知锁定时长。
+
+  - event_code: PASSWORD_LOCKED
+    symptom_class: password_error
+    security_class: ""
+    advice: 账号已因连续失败锁定，确认解锁时效与解锁入口后再答复。
+
+  - event_code: ACCOUNT_LOCKED
+    symptom_class: account_locked
+    security_class: account_anomaly
+    advice: 账号被锁定，核对锁定原因与解锁审批人；安全类事件单列，不与密码输错合并。
+
+  - event_code: CAS_TICKET_EXPIRED
+    symptom_class: cas_ticket_expired
+    security_class: ""
+    advice: CAS ticket 已过期，引导重新登录并刷新工牌状态，不涉及账号本身。
+
+  - event_code: CAS_VALIDATE_FAIL
+    symptom_class: cas_validate_fail
+    security_class: ""
+    advice: 服务端校验未通过，核对客户端时间偏差与终端到认证中心网络的连通性。
+
+  - event_code: SESSION_TIMEOUT
+    symptom_class: session_timeout
+    security_class: ""
+    advice: 会话超时，确认超时时长策略是否与科室场景匹配。
+
+  - event_code: CAPTCHA_FAILED
+    symptom_class: captcha_failed
+    security_class: ""
+    advice: 验证码校验未通过，引导刷新验证码重试；连续失败再转账号核查。
+
+  - event_code: CREDENTIAL_MISUSE
+    symptom_class: credential_misuse
+    security_class: credential_misuse
+    advice: 同一凭证在多个终端被使用，安全类事件单列并转信息安全岗核实。
+
+  - event_code: UNAUTHORIZED_ACCESS
+    symptom_class: unauthorized
+    security_class: unauthorized
+    advice: 认证通过但授权不通过，核对用户组与资源权限，安全类事件单列并转信息安全岗。
+
+  - event_code: DEVICE_NOT_AUTHORIZED
+    symptom_class: device_not_authorized
+    security_class: ""
+    advice: 终端未纳入授权范围，转资产管理台账核查终端台账，本产品不猜。

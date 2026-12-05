@@ -1,0 +1,5 @@
+timestamp,user,event_code,outcome,terminal_id,raw_message
+2026-11-19T08:10:00+08:00,user01,PASSWORD_ERROR,FAIL,TERM-A,password mismatch
+2026-11-19T08:11:00+08:00,user02,PASSWORD_ERROR,FAIL,TERM-B,password mismatch
+2026-11-19T08:12:00+08:00,user01,PASSWORD_ERROR,FAIL,TERM-A,password mismatch
+2026-11-19T08:13:00+08:00,user03,SUCCESS,SUCCESS,TERM-C,login ok

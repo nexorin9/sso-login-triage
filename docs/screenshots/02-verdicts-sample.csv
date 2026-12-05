@@ -1,0 +1,8 @@
+# 实测：真实导出的判定台账片段（out/2026-11-19/verdicts.csv 前 5 行，UTF-8 with BOM）
+
+﻿account_id,event_code,symptom_class,basis,source_line_no,timestamp,terminal_id,client_ip
+zhangsan,CAS_TICKET_EXPIRED,cas_ticket_expired,CAS ticket 已过期，请重新登录后再试,3,2026-11-19T08:12:03+08:00,PC-NURS-03,10.24.7.0
+lisi,PASSWORD_MISMATCH,password_error,用户输入的密码与系统记录不一致,4,/Date(1795047123000)/,PC-DOC-01,10.24.7.0
+wangwu,PASSWORD_MISMATCH,password_error,连续 3 次密码错误,5,1795047123000,PC-NURS-07,10.24.7.0
+zhaoliu,CAS_TICKET_EXPIRED,cas_ticket_expired,CAS ticket 已过期,6,2026-11-19T08:21:44+08:00,PC-NURS-03,10.24.7.0
+zhangsan,CAS_TICKET_EXPIRED,cas_ticket_expired,工牌在自助机上反复读取三次仍未弹出认证页面，屏幕停留在请刷证提示；换到另一台自助机读取同一张工牌可以正常登录，返回工号后继续使用。工牌在自助机上反复读取三次仍未弹出认证页面，屏幕停留在请刷证提示；换到另一台自助机读取同一张工牌可以正常登录，返回工号后继续使用。工牌在自助机上反复读取三次仍未弹出认证页面，屏幕停留在请刷证…,11,2026-11-19T08:35:19+08:00,PC-NURS-03,10.24.7.0

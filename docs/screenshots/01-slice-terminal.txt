@@ -1,0 +1,16 @@
+# 实测：统一身份登录故障检索 · 竖切阶段终端会话实录
+# 采集命令：在 sso-login-triage/ 目录下执行 ./scripts/verify_slice.sh 2026-11-19
+# 运行环境：darwin/arm64 · Go go1.26.4
+
+$ go run ./cmd/sso-triage run --audit-dir tests/samples --date 2026-11-19 --out out/2026-11-19/
+读取审计流水 11 行（1 个文件，编码 gb18030；脏行 3，降级 1，非本批 0）
+事件码查表归类：映射 6 · 未映射 1（映射表 10 条，版本 2026.11.19-1，更新于 2026-11-19T08:00:00+08:00）
+未映射事件码（交人工，不进症状簇）：VENDOR_EVENT_X9
+降级行（时间戳不可解析，批次标 degraded）：第13行
+导出 6 条判定 → out/2026-11-19/verdicts.csv
+
+$ awk -F, 'NR==2{print $(NF-3)}' out/2026-11-19/verdicts.csv   # 首行判定的源行号锚点
+3
+
+$ grep -a -n '^timestamp,user,' tests/samples/sso_auth_fail_2026-11.csv | head -1   # 源文件表头物理行
+2:timestamp,user,client_ip,terminal_id,event_code,outcome,raw_message
